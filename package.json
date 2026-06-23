@@ -1,0 +1,33 @@
+{
+  "name": "timetrack",
+  "version": "1.0.0",
+  "description": "Minimalisticky time tracker s globalni idle detekci",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "author": "Toby",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.2"
+  },
+  "build": {
+    "appId": "com.toby.timetrack",
+    "productName": "TimeTrack",
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ]
+  }
+}

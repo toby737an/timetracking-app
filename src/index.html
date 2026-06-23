@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;" />
+<title>TimeTrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="statusDot"></span>
+        <span class="brand-name">TimeTrack</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="Prepnout vzhled" aria-label="Prepnout svetly/tmavy rezim">
+          <svg id="themeIconMoon" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg id="themeIconSun" class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" title="Nastaveni" aria-label="Nastaveni">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="theme-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel timer-panel">
+        <div class="activity-row">
+          <label class="field-label" for="activityDropdownBtn">Aktivita</label>
+          <div class="activity-controls">
+            <div class="custom-select" id="activityDropdown">
+              <button type="button" class="select-trigger" id="activityDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
+                <span class="select-trigger-dot" id="selectedDot"></span>
+                <span class="select-trigger-label" id="selectedLabel">Nejprve vytvor aktivitu</span>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <ul class="select-options" id="activityOptions" role="listbox" hidden></ul>
+            </div>
+            <button class="btn btn-ghost" id="addActivityBtn">+ Novou</button>
+          </div>
+          <p class="activity-today-stat" id="activityTodayStat" hidden>Tato aktivita dnes: <span id="activityTodayValue">0:00:00</span></p>
+        </div>
+
+        <div class="timer-display">
+          <span class="timer-caption">Dnes celkem</span>
+          <span id="timerValue">00:00:00</span>
+        </div>
+
+        <div class="timer-meta">
+          <span class="meta-pill" id="statusPill">Zastaveno</span>
+          <span class="meta-text" id="idleText"></span>
+        </div>
+
+        <div class="timer-actions">
+          <button class="btn btn-primary" id="startStopBtn">Start</button>
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-range="day">Dnes</button>
+          <button class="tab" data-range="week">Tyden</button>
+          <button class="tab" data-range="month">Mesic</button>
+        </div>
+
+        <div class="totals-row">
+          <div class="total-stat">
+            <span class="total-value" id="totalActive">0h 0m</span>
+            <span class="total-label">aktivni cas</span>
+          </div>
+          <div class="total-stat">
+            <span class="total-value" id="totalIdle">0h 0m</span>
+            <span class="total-label">necinnost</span>
+          </div>
+          <button class="btn btn-ghost btn-export" id="exportBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="export-icon"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            Export do Excelu
+          </button>
+        </div>
+
+        <ul class="breakdown-list" id="breakdownList"></ul>
+
+        <div class="chart-wrap">
+          <svg id="chartSvg" class="chart" viewBox="0 0 600 140" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel manage-panel" id="managePanel" hidden>
+      <div class="manage-header">
+        <h2>Aktivity</h2>
+        <button class="icon-btn" id="closeManageBtn" aria-label="Zavrit">✕</button>
+      </div>
+      <ul class="manage-list" id="manageList"></ul>
+    </section>
+  </div>
+
+  <!-- Idle decision modal -->
+  <div class="modal-overlay" id="idleModal" hidden>
+    <div class="modal modal-idle">
+      <div class="modal-idle-icon">⏸</div>
+      <h3>Zaznamenana necinnost</h3>
+      <p id="idleModalText">Byl jsi necinny <strong id="idleDuration">0 minut</strong>.</p>
+      <p class="modal-sub">Chces tento cas započítat do aktivity?</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="idleDiscardBtn">Odecist</button>
+        <button class="btn btn-primary" id="idleKeepBtn">Zachovat</button>
+      </div>
+      <div class="modal-timeout-track"><div class="modal-timeout" id="idleTimeoutBar"></div></div>
+    </div>
+  </div>
+
+  <!-- Add activity modal -->
+  <div class="modal-overlay" id="addModal" hidden>
+    <div class="modal">
+      <h3>Nova aktivita</h3>
+      <input type="text" id="newActivityName" class="text-input" placeholder="napr. Web app – backend" maxlength="60" />
+      <p class="modal-error" id="addActivityError" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelAddBtn">Zrusit</button>
+        <button class="btn btn-primary" id="confirmAddBtn">Vytvorit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-overlay" id="settingsModal" hidden>
+    <div class="modal">
+      <h3>Nastaveni</h3>
+      <label class="field-label" for="idleTimeoutInput">Limit necinnosti (minuty)</label>
+      <input type="number" id="idleTimeoutInput" class="text-input" min="1" max="60" />
+      <button class="btn btn-ghost" id="manageActivitiesBtn">Spravovat aktivity</button>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelSettingsBtn">Zavrit</button>
+        <button class="btn btn-primary" id="saveSettingsBtn">Ulozit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
